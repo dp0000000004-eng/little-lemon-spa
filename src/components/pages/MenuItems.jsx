@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import styles from './MenuItems.module.css'
 
-const API_URL = 'http://127.0.0.1:8000/api/menu-items/'
+const API_URL = '/api/menu-items/'
 
 const Menu = () => {
     const [items, setItems] = useState([])
@@ -21,7 +21,7 @@ const Menu = () => {
                 }
 
                 const data = await response.json()
-                setItems(Array.isArray(data) ? data : data.results || [])
+                setItems(Array.isArray(data) ? data : data.items || data.results || [])
             } catch (requestError) {
                 if (requestError.name !== 'AbortError') {
                     setError(requestError.message || 'Unable to load menu items.')
@@ -65,7 +65,7 @@ const Menu = () => {
                                 <span className={styles.category}>{getCategoryName(item.category)}</span>
                                 <span className={styles.stock}>{item.stock} in stock</span>
                             </div>
-                            <h2>Menu item #{item.id}</h2>
+                           {item.title ? <h2>{item.title} </h2> : <h2>Item list #{item.id}</h2>}
                             <div className={styles.prices}>
                                 <div>
                                     <span>Price</span>
