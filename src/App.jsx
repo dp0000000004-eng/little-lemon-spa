@@ -1,12 +1,8 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 import Main from './components/pages/Main.jsx'
 import Menu from './components/pages/MenuItems.jsx'
+import Reservation from './components/pages/Reservation.jsx'
 import NavBar from './components/NavBar.jsx'
-import { BrowserRouter, Routes, Route, NavLink } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 
 function App() {
 
@@ -17,6 +13,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Main />} />
         <Route path="/menus" element={<Menu />} />
+        <Route path="/reservation" element={<Reservation />} />
       </Routes>
     </BrowserRouter>
   );
