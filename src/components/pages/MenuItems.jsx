@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import styles from './MenuItems.module.css'
 import SearchBar from '../SearchBar.jsx'
 import LoadingSkeleton from '../LoadingSkeleton.jsx'
+import ApiNotice from '../ApiNotice.jsx'
 
 const API_URL = import.meta.env.VITE_MENU_API_URL || '/api/menu-items/'
 
@@ -18,6 +19,7 @@ const Menu = () => {
     const [initialLoading, setInitialLoading] = useState(true)
     const [searching, setSearching] = useState(false)
     const [error, setError] = useState('')
+    const [reloadKey, setReloadKey] = useState(0)
 
     useEffect(() => {
         const controller = new AbortController()
@@ -45,7 +47,7 @@ const Menu = () => {
 
         fetchMenuItems()
         return () => controller.abort()
-    }, [])
+    }, [reloadKey])
 
     const formatPrice = (price) => {
         if (price === null || price === undefined || price === '') return '—'
@@ -74,7 +76,11 @@ const Menu = () => {
             </section>
 
             {initialLoading && <LoadingSkeleton />}
-            {error && <p className={styles.error} role="alert">{error}</p>}
+            {error && <ApiNotice message={error} onRetry={() => {
+                setError('')
+                setInitialLoading(true)
+                setReloadKey((key) => key + 1)
+            }} />}
 
             {!initialLoading && !error && (
                 <div className={`${styles.grid} ${searching ? styles.searching : ''}`} aria-busy={searching}>

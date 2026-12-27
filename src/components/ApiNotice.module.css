@@ -1,0 +1,104 @@
+.notice {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) auto;
+    gap: 22px;
+    align-items: center;
+    max-width: 1180px;
+    margin: 28px auto;
+    padding: 24px;
+    border: 1px solid #e0d8c7;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(244, 206, 20, 0.16), transparent 24%),
+        #fff;
+    box-shadow: 0 18px 48px rgba(37, 49, 45, 0.11);
+}
+
+.orbit {
+    display: grid;
+    width: 74px;
+    height: 74px;
+    border: 1px dashed #d69718;
+    border-radius: 50%;
+    place-items: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+.orbit span {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #495e57;
+    color: #f4ce14;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    place-items: center;
+}
+
+.kicker {
+    margin: 0 0 5px;
+    color: #b47a12;
+    font-size: 0.68rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.notice h2 {
+    margin: 0 0 6px;
+    color: #495e57;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.65rem;
+}
+
+.message {
+    margin: 0;
+    color: #68776f;
+    line-height: 1.45;
+}
+
+.retry {
+    min-height: 42px;
+    border: 0;
+    border-radius: 999px;
+    background: #495e57;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 800;
+    padding: 0 18px;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-5px) rotate(4deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit {
+        animation: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .notice {
+        grid-template-columns: 58px 1fr;
+        padding: 20px;
+    }
+
+    .orbit {
+        width: 58px;
+        height: 58px;
+    }
+
+    .orbit span {
+        width: 42px;
+        height: 42px;
+    }
+
+    .retry {
+        grid-column: 1 / -1;
+    }
+}

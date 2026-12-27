@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import styles from './Reservation.module.css'
 import SearchBar from '../SearchBar.jsx'
 import LoadingSkeleton from '../LoadingSkeleton.jsx'
+import ApiNotice from '../ApiNotice.jsx'
 
 const MENU_API_URL = '/api/menu-items/'
 const TABLES_API_URL = '/api/menu-items/'
@@ -73,7 +74,7 @@ const Reservation = () => {
         Object.values(cart).map(({ item, quantity }) => ({
             title: item.title,
             quantty: quantity,
-            price_each: Number(item.price),
+            price_each: Number(item.price_after_task),
         }))
     ), [cart])
 
@@ -106,6 +107,7 @@ const Reservation = () => {
             formData.append('menuList', JSON.stringify({ orders }))
             formData.append('username', username.trim())
             formData.append('table-no', tableNo)
+            formData.append('total_bill', total.toFixed(2))
 
             const response = await fetch(API_URL, {
                 method: 'POST',
@@ -145,7 +147,9 @@ const Reservation = () => {
             </section>
 
             {initialLoading && <LoadingSkeleton variant="reservation" />}
-            {error && <p className={styles.error} role="alert">{error}</p>}
+            {error && (/\b\d{3}\b/.test(error) || error.toLowerCase().includes('failed'))
+                ? <ApiNotice message={error} />
+                : error && <p className={styles.error} role="alert">{error}</p>}
             {success && <p className={styles.success} role="status">{success}</p>}
 
             {!initialLoading && (
@@ -178,7 +182,7 @@ const Reservation = () => {
                                     <article className={`${styles.menuCard} ${quantity ? styles.selected : ''}`} key={item.id}>
                                         <div className={styles.cardTop}>
                                             {category && <span className={styles.category}>{category}</span>}
-                                            <strong>₹{Number(item.price).toFixed(2)}</strong>
+                                            <strong>₹{Number(item.price_after_task).toFixed(2)}</strong>
                                         </div>
                                         <h3>{item.title}</h3>
                                         <div className={styles.quantity}>
@@ -198,12 +202,12 @@ const Reservation = () => {
                         <p className={styles.eyebrow}>Reservation details</p>
                         <h2>Complete your booking</h2>
 
-                        <label htmlFor="username">Username</label>
+                        <label htmlFor="username">Name</label>
                         <input
                             id="username"
                             value={username}
                             onChange={(event) => setUsername(event.target.value)}
-                            placeholder="Enter your username"
+                            placeholder="Enter your Name"
                         />
 
                         <label htmlFor="table">Available table</label>
@@ -218,7 +222,7 @@ const Reservation = () => {
 
                         <div className={styles.summary}>
                             <span>Cart total</span>
-                            <strong>${total.toFixed(2)}</strong>
+                            <strong>₹{total.toFixed(2)}</strong>
                         </div>
 
                         <button className={styles.reserveButton} type="submit" disabled={submitting}>
