@@ -7,6 +7,7 @@ const NavBar = () => {
             <nav className={styles.nav} aria-label="Primary navigation">
                 <NavLink to="/" end>Home</NavLink>
                 <NavLink to="/menus">Menus</NavLink>
+                <NavLink to="/reservation">Reservation</NavLink>
             </nav>
         </header>
     )
