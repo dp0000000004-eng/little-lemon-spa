@@ -1,0 +1,129 @@
+.cards,
+.reservationGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.cards {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.card,
+.reservationCard,
+.reservationMenu,
+.reservationForm {
+    overflow: hidden;
+    border: 1px solid #e5dfd2;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(37, 49, 45, 0.07);
+}
+
+.card {
+    min-height: 220px;
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.line,
+.block {
+    position: relative;
+    overflow: hidden;
+    background: #ece8df;
+}
+
+.line {
+    height: 12px;
+    margin: 14px 0;
+    border-radius: 999px;
+}
+
+.block {
+    border-radius: 10px;
+}
+
+.line::after,
+.block::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.82), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.35s infinite;
+}
+
+.short {
+    width: 38%;
+}
+
+.medium {
+    width: 68%;
+}
+
+.title {
+    height: 24px;
+    width: 78%;
+}
+
+.reservation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 28px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.reservationMenu,
+.reservationForm {
+    border-radius: 24px;
+    padding: 28px;
+}
+
+.reservationGrid {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.reservationCard {
+    min-height: 130px;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: none;
+}
+
+.input {
+    height: 48px;
+    margin: 18px 0;
+}
+
+.button {
+    height: 50px;
+    margin-top: 28px;
+    border-radius: 999px;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .line::after,
+    .block::after {
+        animation: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .reservation {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .cards,
+    .reservationGrid {
+        grid-template-columns: 1fr;
+    }
+}

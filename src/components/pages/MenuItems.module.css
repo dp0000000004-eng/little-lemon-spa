@@ -33,6 +33,11 @@
     gap: 24px;
     max-width: 1180px;
     margin: 0 auto;
+    transition: opacity 180ms ease;
+}
+
+.grid.searching {
+    opacity: 0.55;
 }
 
 .card {

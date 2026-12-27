@@ -1,11 +1,22 @@
 import { useEffect, useState } from 'react'
 import styles from './MenuItems.module.css'
+import SearchBar from '../SearchBar.jsx'
+import LoadingSkeleton from '../LoadingSkeleton.jsx'
 
-const API_URL = '/api/menu-items/'
+const API_URL = import.meta.env.VITE_MENU_API_URL || '/api/menu-items/'
+
+const getCollection = (data, keys) => {
+    if (Array.isArray(data)) return data
+    for (const key of keys) {
+        if (Array.isArray(data?.[key])) return data[key]
+    }
+    return []
+}
 
 const Menu = () => {
     const [items, setItems] = useState([])
-    const [loading, setLoading] = useState(true)
+    const [initialLoading, setInitialLoading] = useState(true)
+    const [searching, setSearching] = useState(false)
     const [error, setError] = useState('')
 
     useEffect(() => {
@@ -20,14 +31,14 @@ const Menu = () => {
                 }
 
                 const data = await response.json()
-                setItems(Array.isArray(data) ? data : data.items || data.results || [])
+                setItems(getCollection(data, ['items', 'results']))
             } catch (requestError) {
                 if (requestError.name !== 'AbortError') {
                     setError(requestError.message || 'Unable to load menu items.')
                 }
             } finally {
                 if (!controller.signal.aborted) {
-                    setLoading(false)
+                    setInitialLoading(false)
                 }
             }
         }
@@ -38,7 +49,7 @@ const Menu = () => {
 
     const formatPrice = (price) => {
         if (price === null || price === undefined || price === '') return '—'
-        return `$${Number(price).toFixed(2)}`
+        return `₹${Number(price).toFixed(2)}`
     }
 
     const getCategoryName = (category) => {
@@ -51,13 +62,22 @@ const Menu = () => {
             <section className={styles.header}>
                 <p className={styles.eyebrow}>Little Lemon</p>
                 <h1>Our Menu</h1>
+                <SearchBar
+                    apiUrl={API_URL}
+                    onResults={(data) => {
+                        setError('')
+                        setItems(getCollection(data, ['items', 'results']))
+                    }}
+                    onError={setError}
+                    onLoading={setSearching}
+                />
             </section>
 
-            {loading && <p className={styles.status}>Loading menu items...</p>}
+            {initialLoading && <LoadingSkeleton />}
             {error && <p className={styles.error} role="alert">{error}</p>}
 
-            {!loading && !error && (
-                <div className={styles.grid}>
+            {!initialLoading && !error && (
+                <div className={`${styles.grid} ${searching ? styles.searching : ''}`} aria-busy={searching}>
                     {items.map((item) => (
                         <article className={styles.card} key={item.id}>
                             <div className={styles.cardTop}>
@@ -80,7 +100,7 @@ const Menu = () => {
                 </div>
             )}
 
-            {!loading && !error && items.length === 0 && (
+            {!initialLoading && !error && items.length === 0 && (
                 <p className={styles.status}>No menu items are available.</p>
             )}
         </main>

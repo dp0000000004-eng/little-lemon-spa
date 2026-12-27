@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import styles from './Reservation.module.css'
+import SearchBar from '../SearchBar.jsx'
+import LoadingSkeleton from '../LoadingSkeleton.jsx'
 
 const MENU_API_URL = '/api/menu-items/'
 const TABLES_API_URL = '/api/menu-items/'
-const API_URL = 'api/reservation-api-post/'
+const API_URL =  'api/reservation-api-post/'
 
 const getCollection = (data, keys) => {
     if (Array.isArray(data)) return data
@@ -19,7 +21,7 @@ const Reservation = () => {
     const [cart, setCart] = useState({})
     const [username, setUsername] = useState('')
     const [tableNo, setTableNo] = useState('')
-    const [loading, setLoading] = useState(true)
+    const [initialLoading, setInitialLoading] = useState(true)
     const [submitting, setSubmitting] = useState(false)
     const [error, setError] = useState('')
     const [success, setSuccess] = useState('')
@@ -49,7 +51,7 @@ const Reservation = () => {
                     setError(requestError.message || 'Unable to load reservation data.')
                 }
             } finally {
-                if (!controller.signal.aborted) setLoading(false)
+                if (!controller.signal.aborted) setInitialLoading(false)
             }
         }
 
@@ -142,11 +144,11 @@ const Reservation = () => {
                 <p>Choose your dishes, select an available table, and send your reservation.</p>
             </section>
 
-            {loading && <p className={styles.status}>Preparing your royal table...</p>}
+            {initialLoading && <LoadingSkeleton variant="reservation" />}
             {error && <p className={styles.error} role="alert">{error}</p>}
             {success && <p className={styles.success} role="status">{success}</p>}
 
-            {!loading && (
+            {!initialLoading && (
                 <form className={styles.layout} onSubmit={submitReservation}>
                     <section className={styles.menuPanel}>
                         <div className={styles.sectionHeading}>
@@ -156,6 +158,14 @@ const Reservation = () => {
                             </div>
                             <span className={styles.cartCount}>{orders.length} items</span>
                         </div>
+                        <SearchBar
+                            apiUrl={MENU_API_URL}
+                            onResults={(data) => {
+                                setError('')
+                                setMenuItems(getCollection(data, ['items', 'results']))
+                            }}
+                            onError={setError}
+                        />
 
                         <div className={styles.menuGrid}>
                             {menuItems.map((item) => {
@@ -168,7 +178,7 @@ const Reservation = () => {
                                     <article className={`${styles.menuCard} ${quantity ? styles.selected : ''}`} key={item.id}>
                                         <div className={styles.cardTop}>
                                             {category && <span className={styles.category}>{category}</span>}
-                                            <strong>${Number(item.price).toFixed(2)}</strong>
+                                            <strong>₹{Number(item.price).toFixed(2)}</strong>
                                         </div>
                                         <h3>{item.title}</h3>
                                         <div className={styles.quantity}>
