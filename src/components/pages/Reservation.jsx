@@ -3,6 +3,7 @@ import styles from './Reservation.module.css'
 import SearchBar from '../SearchBar.jsx'
 import LoadingSkeleton from '../LoadingSkeleton.jsx'
 import ApiNotice from '../ApiNotice.jsx'
+import { ensureCsrfToken } from '../../csrf.js'
 
 const MENU_API_URL = '/api/menu-items/'
 const TABLES_API_URL = '/api/menu-items/'
@@ -109,9 +110,14 @@ const Reservation = () => {
             formData.append('table-no', tableNo)
             formData.append('total_bill', total.toFixed(2))
 
+            const csrfToken = await ensureCsrfToken(API_URL)
             const response = await fetch(API_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    ...(csrfToken ? { 'X-CSRFToken': csrfToken } : {}),
+                },
                 body: formData,
             })
             const data = await response.json().catch(() => ({}))
