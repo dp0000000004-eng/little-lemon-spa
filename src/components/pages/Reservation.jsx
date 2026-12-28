@@ -73,14 +73,15 @@ const Reservation = () => {
 
     const orders = useMemo(() => (
         Object.values(cart).map(({ item, quantity }) => ({
+            item_id: item.id,
             title: item.title,
-            quantty: quantity,
+            quantity: quantity,
             price_each: Number(item.price_after_task),
         }))
     ), [cart])
 
     const total = useMemo(
-        () => orders.reduce((sum, order) => sum + (order.quantty * order.price_each), 0),
+        () => orders.reduce((sum, order) => sum + (order.quantity * order.price_each), 0),
         [orders],
     )
 
