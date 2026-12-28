@@ -62,7 +62,7 @@ const Reservation = () => {
     }, [])
 
     const setQuantity = (item, quantity) => {
-        const nextQuantity = Math.max(0, Number(quantity) || 0)
+        const nextQuantity = Math.min(10, Math.max(0, Number(quantity) || 0))
         setCart((current) => {
             const next = { ...current }
             if (nextQuantity === 0) delete next[item.id]
@@ -195,7 +195,7 @@ const Reservation = () => {
                                         <div className={styles.quantity}>
                                             <button type="button" onClick={() => setQuantity(item, quantity - 1)} aria-label={`Remove one ${item.title}`}>−</button>
                                             <span>{quantity}</span>
-                                            <button type="button" onClick={() => setQuantity(item, quantity + 1)} aria-label={`Add one ${item.title}`}>+</button>
+                                            <button type="button" onClick={() => setQuantity(item, quantity + 1)} aria-label={`Add one ${item.title}`} disabled={quantity >= 10}>+</button>
                                         </div>
                                     </article>
                                 )

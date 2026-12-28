@@ -88,7 +88,6 @@ const Menu = () => {
                         <article className={styles.card} key={item.id}>
                             <div className={styles.cardTop}>
                                 <span className={styles.category}>{getCategoryName(item.category)}</span>
-                                <span className={styles.stock}>{item.stock} in stock</span>
                             </div>
                            {item.title ? <h2>{item.title} </h2> : <h2>Item list #{item.id}</h2>}
                             <div className={styles.prices}>
